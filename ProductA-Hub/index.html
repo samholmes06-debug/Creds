@@ -1059,8 +1059,10 @@ const packModal = $("#packModal");
 function piFile(kind) {
   const d = HUB.prescribing || {}; if (!d.pdf) return toast("The Prescribing Information will be available once it is approved.");
   veevaTrack(kind === "view" ? "pi_viewed" : "pi_downloaded", "pi", d.ctaText || "Prescribing Information");
-  const a = document.createElement("a"); a.href = via(d.pdf, kind === "view" ? "view" : "download");
-  if (kind === "view" || location.protocol === "file:") { a.target = "_blank"; a.rel = "noopener"; } else a.download = (d.code || "prescribing-information") + ".pdf";
+  // A PDF held inside the page (the single-file demo) is turned into a temporary file link first: browsers won't open data links
+  const href = d.pdf.startsWith("data:") ? URL.createObjectURL(new Blob([dataToBytes(d.pdf)], { type: "application/pdf" })) : via(d.pdf, kind === "view" ? "view" : "download");
+  const a = document.createElement("a"); a.href = href;
+  if (kind === "view" || (location.protocol === "file:" && !d.pdf.startsWith("data:"))) { a.target = "_blank"; a.rel = "noopener"; } else a.download = (d.code || "prescribing-information") + ".pdf";
   document.body.append(a); a.click(); a.remove();
 }
 function openPack(target) {
@@ -2496,8 +2498,10 @@ const packModal = $("#packModal");
 function piFile(kind) {
   const d = HUB.prescribing || {}; if (!d.pdf) return toast("The Prescribing Information will be available once it is approved.");
   veevaTrack(kind === "view" ? "pi_viewed" : "pi_downloaded", "pi", d.ctaText || "Prescribing Information");
-  const a = document.createElement("a"); a.href = via(d.pdf, kind === "view" ? "view" : "download");
-  if (kind === "view" || location.protocol === "file:") { a.target = "_blank"; a.rel = "noopener"; } else a.download = (d.code || "prescribing-information") + ".pdf";
+  // A PDF held inside the page (the single-file demo) is turned into a temporary file link first: browsers won't open data links
+  const href = d.pdf.startsWith("data:") ? URL.createObjectURL(new Blob([dataToBytes(d.pdf)], { type: "application/pdf" })) : via(d.pdf, kind === "view" ? "view" : "download");
+  const a = document.createElement("a"); a.href = href;
+  if (kind === "view" || (location.protocol === "file:" && !d.pdf.startsWith("data:"))) { a.target = "_blank"; a.rel = "noopener"; } else a.download = (d.code || "prescribing-information") + ".pdf";
   document.body.append(a); a.click(); a.remove();
 }
 function openPack(target) {
@@ -4044,8 +4048,10 @@ const packModal = $("#packModal");
 function piFile(kind) {
   const d = HUB.prescribing || {}; if (!d.pdf) return toast("The Prescribing Information will be available once it is approved.");
   veevaTrack(kind === "view" ? "pi_viewed" : "pi_downloaded", "pi", d.ctaText || "Prescribing Information");
-  const a = document.createElement("a"); a.href = via(d.pdf, kind === "view" ? "view" : "download");
-  if (kind === "view" || location.protocol === "file:") { a.target = "_blank"; a.rel = "noopener"; } else a.download = (d.code || "prescribing-information") + ".pdf";
+  // A PDF held inside the page (the single-file demo) is turned into a temporary file link first: browsers won't open data links
+  const href = d.pdf.startsWith("data:") ? URL.createObjectURL(new Blob([dataToBytes(d.pdf)], { type: "application/pdf" })) : via(d.pdf, kind === "view" ? "view" : "download");
+  const a = document.createElement("a"); a.href = href;
+  if (kind === "view" || (location.protocol === "file:" && !d.pdf.startsWith("data:"))) { a.target = "_blank"; a.rel = "noopener"; } else a.download = (d.code || "prescribing-information") + ".pdf";
   document.body.append(a); a.click(); a.remove();
 }
 function openPack(target) {

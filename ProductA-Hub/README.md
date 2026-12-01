@@ -29,5 +29,8 @@ Nothing is stored in the browser. Before you close the page:
 ## Later: the server side
 The sign-in is a mock. Real sign-in, recording consent, and counting downloads are done by the host. The Check and export page and `src/` have the details, and the IT hand-over note covers what the server must do. `examples/consent-server.mjs` is a small test server showing the consent behaviour; you don't need it now.
 
+## One-file demo
+`demo/ProductA-Hub-demo.html` is the whole hub in a single file, to show to people: the mock sign-in, the consent screen, the hub, the sample PDFs (view, download, merged pack, print) and the fonts. It works offline, with no folders beside it and no editor in it. Rebuild it after any change with `node src/make-demo.mjs`.
+
 ## Rebuilding (developers)
 `node src/build.mjs` rebuilds `index.html` from `src/`. `content.js` holds the sample content. Needs Node 18+. `src/vendor/` holds pdf.js (Apache 2.0); `lib/pdf-lib.min.js` is pdf-lib (MIT). The brand fonts were supplied for this project: check your licence allows embedding them.
